@@ -282,27 +282,13 @@ public class FilterSidePanel {
     }
 
     // ── Numismatics coin helpers ───────────────────────────────────────────────
-    private static final int[] COIN_VALUES = { 32768, 4096, 512, 64, 8, 1 };
-    private static final String[] COIN_KEYS = {
-        "numismatics:sun", "numismatics:crown", "numismatics:cog",
-        "numismatics:sprocket", "numismatics:bevel", "numismatics:spur"
-    };
-    private static final String[] COIN_LABELS = {
-        "Sun", "Crown", "Cog", "Sprocket", "Bevel", "Spur"
-    };
 
     static String dominantCoinKey(int spurs) {
-        for (int i = 0; i < COIN_VALUES.length; i++) {
-            if (spurs >= COIN_VALUES[i]) return COIN_KEYS[i];
-        }
-        return "numismatics:spur";
+        return UIConstants.Coins.dominantKey(spurs);
     }
 
     static String dominantCoinLabel(int spurs) {
-        for (int i = 0; i < COIN_VALUES.length; i++) {
-            if (spurs >= COIN_VALUES[i]) return COIN_LABELS[i];
-        }
-        return "Spur";
+        return UIConstants.Coins.dominantLabel(spurs);
     }
 
     static ItemStack coinIcon(String key) {

@@ -606,31 +606,16 @@ public class ShopFilterSidePanel {
     }
 
     // ── Numismatics coin helpers ───────────────────────────────────────────────
-    // Coin values in Spurs: Spur=1, Bevel=8, Sprocket=64, Cog=512, Crown=4096, Sun=32768
-    private static final int[] COIN_VALUES = {32768, 4096, 512, 64, 8, 1};
-    private static final String[] COIN_KEYS = {
-            "numismatics:sun", "numismatics:crown", "numismatics:cog",
-            "numismatics:sprocket", "numismatics:bevel", "numismatics:spur"
-    };
-    private static final String[] COIN_LABELS = {
-            "Sun", "Crown", "Cog", "Sprocket", "Bevel", "Spur"
-    };
 
     /**
      * Returns the key of the highest denomination coin in the price.
      */
     private static String dominantCoinKey(int spurs) {
-        for (int i = 0; i < COIN_VALUES.length; i++) {
-            if (spurs >= COIN_VALUES[i]) return COIN_KEYS[i];
-        }
-        return "numismatics:spur";
+        return UIConstants.Coins.dominantKey(spurs);
     }
 
     private static String dominantCoinLabel(int spurs) {
-        for (int i = 0; i < COIN_VALUES.length; i++) {
-            if (spurs >= COIN_VALUES[i]) return COIN_LABELS[i];
-        }
-        return "Spur";
+        return UIConstants.Coins.dominantLabel(spurs);
     }
 
     /**

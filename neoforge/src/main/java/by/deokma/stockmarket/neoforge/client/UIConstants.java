@@ -93,7 +93,8 @@ public final class UIConstants {
 
     // ── Numismatics Coin System ──────────────────────────────────────────────
     public static final class Coins {
-        public static final int[] VALUES = { 32768, 4096, 512, 64, 8, 1 };
+        // Source: Create: Numismatics Coin enum (values are in spurs).
+        public static final int[] VALUES = { 4096, 512, 64, 16, 8, 1 };
         public static final String[] KEYS = {
             "numismatics:sun", "numismatics:crown", "numismatics:cog",
             "numismatics:sprocket", "numismatics:bevel", "numismatics:spur"
